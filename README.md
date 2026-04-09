@@ -35,7 +35,7 @@ project/
 ├── accounts.dat         # Saved account data (generated locally)
 ├── audit.log            # Encrypted audit log (generated locally)
 └── README.md
-
+```
 The original uploaded project already contained bank.py, atm.py, and decrypt.py, with encrypted audit logging and threaded client handling on the server side.
 
 Security Design
@@ -212,6 +212,7 @@ ATM Client(s)  ⇄  Secure Channel  ⇄  Bank Server
 Each client establishes a secure session with the server
 Messages are encrypted and authenticated
 Server processes requests concurrently using threads
+```
 🔐 Security Overview
 Key Exchange
 Uses PSK + client/server nonces
@@ -235,6 +236,7 @@ All actions logged (login, deposit, withdraw, etc.)
 Logs are encrypted
 decrypt.py used for inspection
 📂 Project Structure
+```
 bank.py              # Core bank server
 atm.py               # CLI ATM client
 bank_gui.py          # GUI server
@@ -245,11 +247,12 @@ config.py            # Shared config
 crypto_utils.py      # Encryption + key derivation
 security_utils.py    # Password hashing + validation
 protocol_utils.py    # Socket helpers
+```
 ⚙️ Installation
 pip install cryptography
 
 Tkinter is included with standard Python installations.
-
+```
 ▶️ Running the Project
 🖥️ Server (GUI)
 python bank_gui.py
@@ -257,7 +260,7 @@ python bank_gui.py
 python atm_gui.py
 
 Run multiple ATM clients to simulate multiple machines.
-
+```
 💻 Terminal Mode (Optional)
 python bank.py
 python atm.py
@@ -267,6 +270,7 @@ Multiple clients:
 python atm.py ATM-1
 python atm.py ATM-2
 🧪 Demo Flow
+```
 Start server
 Open 2–3 ATM clients
 Register + login
@@ -275,10 +279,13 @@ deposit
 withdraw
 balance
 Decrypt audit log
+```
 📜 Example Audit Log (Decrypted)
+```
 #1 user=alice action=LOGIN status=SUCCESS ...
 #2 user=alice action=DEPOSIT amount=50.00 ...
 #3 user=alice action=BALANCE ...
+```
 📌 Notes
 accounts.dat and audit.log are generated locally
 Do not commit them to GitHub
